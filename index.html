@@ -48,13 +48,56 @@
       font-family: 'Inter', sans-serif;
     }
 
+    /* Subtle Symmetrical Blueprint Grid Overlay */
+    .cyber-grid {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(0, 119, 182, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 119, 182, 0.06) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 35%, transparent 100%);
+    }
+
+    /* Concentric Radar Rings Animation */
+    @keyframes pulseRing {
+      0% {
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.04);
+        opacity: 0.16;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes slowRotate {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .radar-ring-1 {
+      animation: pulseRing 9s ease-in-out infinite;
+    }
+
+    .radar-ring-2 {
+      animation: slowRotate 42s linear infinite;
+    }
+
     /* Ambient Floating Orbs */
     @keyframes floatSlow {
       0%, 100% {
         transform: translate3d(0, 0, 0) scale(1);
       }
       50% {
-        transform: translate3d(24px, -32px, 0) scale(1.06);
+        transform: translate3d(28px, -28px, 0) scale(1.08);
       }
     }
 
@@ -63,26 +106,60 @@
         transform: translate3d(0, 0, 0) scale(1);
       }
       50% {
-        transform: translate3d(-28px, 26px, 0) scale(0.95);
+        transform: translate3d(-28px, 24px, 0) scale(0.94);
       }
     }
 
     .orb-1 {
-      animation: floatSlow 14s ease-in-out infinite;
+      animation: floatSlow 13s ease-in-out infinite;
     }
 
     .orb-2 {
-      animation: floatReverse 18s ease-in-out infinite;
+      animation: floatReverse 16s ease-in-out infinite;
+    }
+
+    /* Floating Micro HUD Pills */
+    @keyframes badgeFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .float-badge-1 {
+      animation: badgeFloat 5.5s ease-in-out infinite;
+    }
+
+    .float-badge-2 {
+      animation: badgeFloat 6.5s ease-in-out 1.4s infinite;
+    }
+
+    /* Animated Section Divider Line */
+    @keyframes lineShimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .animated-divider {
+      background: linear-gradient(90deg, transparent, #023E8A, #0077B6, #FF9913, #0077B6, #023E8A, transparent);
+      background-size: 200% 100%;
+      animation: lineShimmer 6s linear infinite;
     }
 
     /* Glassmorphism Panel + 3D Tilt + Cursor Spotlight */
     .glass-panel {
       position: relative;
-      background: linear-gradient(145deg, rgba(2, 62, 138, 0.20) 0%, rgba(0, 119, 182, 0.08) 50%, rgba(0, 0, 0, 0.78) 100%);
+      background: linear-gradient(145deg, rgba(2, 62, 138, 0.22) 0%, rgba(0, 119, 182, 0.09) 50%, rgba(0, 0, 0, 0.82) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 119, 182, 0.36);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(0, 119, 182, 0.38);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transform-style: preserve-3d;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.35s ease,
@@ -140,11 +217,11 @@
 
     /* Glass Navbar */
     .glass-nav {
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(0, 119, 182, 0.35);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(2, 62, 138, 0.25);
+      border: 1px solid rgba(0, 119, 182, 0.38);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(2, 62, 138, 0.28);
     }
 
     /* Masked Hero Text Entrance */
@@ -182,9 +259,9 @@
     /* Scroll Reveal Choreography */
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-on-scroll.is-visible {
@@ -219,7 +296,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 32s linear infinite;
+      animation: marqueeScroll 30s linear infinite;
     }
 
     .marquee-wrapper:hover .marquee-track {
@@ -272,13 +349,17 @@
 </head>
 <body class="bg-black text-white antialiased selection:bg-[#FF9913] selection:text-black">
 
-  <!-- Interactive Particle Constellation Background Canvas -->
+  <!-- Interactive Particle Constellation + Shooting Streak Canvas -->
   <canvas id="bg-constellation" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- Ambient Floating Radial Orbs -->
+  <!-- Global Cursor Glow Aura -->
+  <div id="cursor-aura" class="fixed w-[480px] h-[480px] rounded-full pointer-events-none z-0 -translate-x-1/2 -translate-y-1/2 transition-colors duration-500" style="background: radial-gradient(circle, rgba(0, 119, 182, 0.12) 0%, transparent 70%);"></div>
+
+  <!-- Symmetrical Grid & Floating Orbs Backdrop -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="orb-1 absolute -top-36 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-[#023E8A]/25 blur-[135px]"></div>
-    <div class="orb-2 absolute bottom-[-160px] left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-[#0077B6]/15 blur-[130px]"></div>
+    <div class="cyber-grid absolute inset-0"></div>
+    <div class="orb-1 absolute -top-36 left-1/2 -translate-x-1/2 w-[720px] h-[440px] rounded-full bg-[#023E8A]/28 blur-[135px]"></div>
+    <div class="orb-2 absolute bottom-[-160px] left-1/2 -translate-x-1/2 w-[660px] h-[380px] rounded-full bg-[#0077B6]/18 blur-[130px]"></div>
   </div>
 
   <!-- Right-Edge Interactive Spinning Color-Shifting Spine Graph -->
@@ -337,11 +418,25 @@
 
   <main class="relative z-10 pr-6 sm:pr-10">
 
-    <!-- HERO SECTION (Symmetrical Center Axis) -->
-    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-28 pb-20">
-      <div class="max-w-3xl w-full mx-auto text-center">
+    <!-- HERO SECTION (Symmetrical Center Axis + Radar Rings + Floating Telemetry) -->
+    <section id="home" class="relative min-h-[92vh] flex items-center justify-center px-6 pt-24 pb-12 overflow-hidden">
+      <!-- Symmetrical Animated Concentric Rings -->
+      <div class="pointer-events-none absolute top-1/2 left-1/2 w-[500px] sm:w-[680px] h-[500px] sm:h-[680px] rounded-full border border-[#0077B6]/15 radar-ring-1"></div>
+      <div class="pointer-events-none absolute top-1/2 left-1/2 w-[360px] sm:w-[490px] h-[360px] sm:h-[490px] rounded-full border border-dashed border-[#023E8A]/35 radar-ring-2"></div>
+
+      <!-- Symmetrical Floating Telemetry Pills (Desktop) -->
+      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-xl glass-panel font-mono text-[10px] tracking-widest uppercase text-white/65 absolute left-12 top-1/3 float-badge-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0077B6]"></span>
+        <span>30.4165&deg; N &bull; DEHRADUN</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-xl glass-panel font-mono text-[10px] tracking-widest uppercase text-white/65 absolute right-20 bottom-1/3 float-badge-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#FF9913]"></span>
+        <span>25+ POSTERS &bull; 2 BUILDS</span>
+      </div>
+
+      <div class="relative z-10 max-w-3xl w-full mx-auto text-center">
         <!-- Symmetrical Campus Pill -->
-        <div class="hero-stagger-1 inline-flex items-center gap-3 px-4 py-1.5 rounded-full glass-panel mb-8">
+        <div class="hero-stagger-1 inline-flex items-center gap-3 px-4 py-1.5 rounded-full glass-panel mb-6">
           <span class="w-1.5 h-1.5 rounded-full bg-[#0077B6] animate-pulse"></span>
           <span class="font-mono text-xs tracking-[0.18em] uppercase text-white/90">
             UPES Bidholi &bull; Game Dev &amp; Founder of Tarqroom
@@ -350,7 +445,7 @@
         </div>
 
         <!-- Centered Headline -->
-        <h1 class="hero-stagger-2 font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight uppercase leading-[1.06] mb-6">
+        <h1 class="hero-stagger-2 font-display font-bold text-5xl sm:text-6xl md:text-7xl tracking-tight uppercase leading-[1.04] mb-5">
           <span class="block text-white">Akshit</span>
           <span class="block bg-gradient-to-r from-[#0077B6] via-white to-[#0077B6] bg-clip-text text-transparent">
             Chibber
@@ -358,7 +453,7 @@
         </h1>
 
         <!-- Minimalist Subtitle -->
-        <p class="hero-stagger-3 max-w-xl mx-auto text-white/70 text-base sm:text-lg leading-relaxed mb-10 font-light">
+        <p class="hero-stagger-3 max-w-xl mx-auto text-white/75 text-base sm:text-lg leading-relaxed mb-8 font-light">
           Beginner game developer and founder of <span class="text-white font-medium">Tarqroom</span> at UPES Bidholi—building playable game prototypes, crafting stop-motion animations, and designing custom posters for campus rooms.
         </p>
 
@@ -374,22 +469,25 @@
           </a>
         </div>
 
-        <!-- Scroll Hint -->
-        <div class="mt-16 flex flex-col items-center gap-2 opacity-55">
+        <!-- Compact Scroll Indicator -->
+        <div class="mt-10 flex flex-col items-center gap-1.5 opacity-60">
           <span class="font-mono text-[10px] tracking-[0.25em] uppercase text-white/60">Scroll to Spin Spine</span>
-          <div class="w-px h-10 bg-gradient-to-b from-[#0077B6] via-[#FF9913] to-transparent"></div>
+          <div class="w-px h-8 bg-gradient-to-b from-[#0077B6] via-[#FF9913] to-transparent"></div>
         </div>
       </div>
     </section>
 
+    <!-- Animated Section Divider -->
+    <div class="max-w-4xl mx-auto h-px animated-divider opacity-50"></div>
+
     <!-- ABOUT SECTION (Symmetrical 3-Column Glass Cards) -->
-    <section id="about" class="py-24 px-6">
+    <section id="about" class="py-16 px-6">
       <div class="max-w-5xl mx-auto">
         <!-- Centered Section Header -->
-        <div class="reveal-on-scroll text-center mb-12">
+        <div class="reveal-on-scroll text-center mb-10">
           <p class="font-mono text-xs tracking-[0.25em] uppercase text-[#0077B6] mb-2">01 // Profile</p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase">About Me</h2>
-          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-4"></div>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-3"></div>
         </div>
 
         <!-- Symmetrical Three-Column Grid -->
@@ -430,17 +528,20 @@
       </div>
     </section>
 
+    <!-- Animated Section Divider -->
+    <div class="max-w-4xl mx-auto h-px animated-divider opacity-50"></div>
+
     <!-- PROJECTS SHOWCASE (Symmetrical 2-Column Showcase) -->
-    <section id="projects" class="py-24 px-6">
+    <section id="projects" class="py-16 px-6">
       <div class="max-w-5xl mx-auto">
         <!-- Centered Section Header -->
-        <div class="reveal-on-scroll text-center mb-14">
+        <div class="reveal-on-scroll text-center mb-10">
           <p class="font-mono text-xs tracking-[0.25em] uppercase text-[#0077B6] mb-2">02 // Showcase</p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase">Projects</h2>
-          <p class="text-white/60 text-sm mt-3 max-w-md mx-auto">
+          <p class="text-white/60 text-sm mt-2 max-w-md mx-auto">
             Hover over each project card to highlight and open the build or video link.
           </p>
-          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-4"></div>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-3"></div>
         </div>
 
         <!-- Symmetrical 2-Column Grid -->
@@ -523,7 +624,6 @@
               <div class="relative aspect-video bg-black border-b border-[#0077B6]/40 group-hover:border-[#FF9913] transition-colors duration-300 overflow-hidden">
                 <img
                   src="image_aa544e.jpg"
-                  onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ZkpLp7JsIuywUoO6Gd-diDtR-a7NdwDU=w1280';"
                   alt="Stop Motion Animation Thumbnail"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
@@ -584,46 +684,33 @@
       </div>
     </section>
 
+    <!-- Animated Section Divider -->
+    <div class="max-w-4xl mx-auto h-px animated-divider opacity-50"></div>
+
     <!-- TARQROOM VENTURE SECTION -->
-    <section id="tarqroom" class="py-24 px-6">
+    <section id="tarqroom" class="py-16 px-6">
       <div class="max-w-5xl mx-auto">
         <!-- Centered Section Header -->
-        <div class="reveal-on-scroll text-center mb-12">
+        <div class="reveal-on-scroll text-center mb-10">
           <p class="font-mono text-xs tracking-[0.25em] uppercase text-[#0077B6] mb-2">03 // Campus Brand</p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase">Tarqroom</h2>
-          <p class="text-white/70 text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+          <p class="text-white/70 text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
             Founded a custom poster &amp; aesthetic room-art brand at <span class="text-white font-medium">UPES Bidholi Campus</span>—turning dorm and hostel walls into personal spaces.
           </p>
-          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-4"></div>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#0077B6] to-transparent mx-auto mt-3"></div>
         </div>
 
         <!-- Symmetrical Stats & Brand Card -->
-        <div class="reveal-on-scroll glass-panel rounded-3xl p-7 sm:p-10 mb-10 group" data-tilt data-project-card>
+        <div class="reveal-on-scroll glass-panel rounded-3xl p-7 sm:p-9 mb-8 group" data-tilt data-project-card>
           <div class="card-gleam"></div>
           <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <!-- Left: Brand Identity -->
             <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
-              <!-- Circular TR / TARQROOM Logo (with inline SVG fallback matching the exact uploaded stamp logo) -->
-              <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-[#0077B6] group-hover:border-[#FF9913] shadow-[0_0_25px_rgba(0,119,182,0.4)] group-hover:shadow-[0_0_28px_rgba(255,153,19,0.55)] transition-all duration-300 shrink-0 bg-[#F7F5F0] flex items-center justify-center">
-                <img
-                  src="assets/brand%20logo.jpeg"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                  alt="Tarqroom Logo"
-                  class="w-full h-full object-cover"
-                />
-                <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full">
-                  <rect width="200" height="200" fill="#F7F5F0"/>
-                  <circle cx="100" cy="100" r="88" fill="#181818"/>
-                  <circle cx="100" cy="100" r="81" fill="none" stroke="#F7F5F0" stroke-width="2.5"/>
-                  <circle cx="100" cy="100" r="52" fill="#F7F5F0"/>
-                  <circle cx="100" cy="100" r="46" fill="none" stroke="#181818" stroke-width="2.5"/>
-                  <text x="100" y="37" fill="#F7F5F0" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="3">TARQROOM</text>
-                  <text x="100" y="175" fill="#F7F5F0" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="3">TARQROOM</text>
-                  <circle cx="33" cy="100" r="3.5" fill="#F7F5F0"/>
-                  <circle cx="167" cy="100" r="3.5" fill="#F7F5F0"/>
-                  <text x="100" y="114" fill="#181818" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="42" text-anchor="middle" letter-spacing="-2">TR</text>
-                </svg>
-              </div>
+              <img
+                src="assets/brand%20logo.jpeg"
+                alt="Tarqroom Logo"
+                class="w-20 h-20 rounded-full object-cover border-2 border-[#0077B6] group-hover:border-[#FF9913] shadow-[0_0_25px_rgba(0,119,182,0.4)] group-hover:shadow-[0_0_28px_rgba(255,153,19,0.55)] transition-all duration-300 shrink-0"
+              />
               <div>
                 <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#023E8A]/50 border border-[#0077B6]/40 group-hover:border-[#FF9913] font-mono text-[10px] tracking-widest uppercase text-white/90 group-hover:text-[#FF9913] mb-2 transition-colors">
                   <span>Founder &bull; UPES Bidholi</span>
@@ -664,47 +751,47 @@
           </div>
         </div>
 
-        <!-- Continuous Moving Showcase Animation of Uploaded Tarqroom Photos -->
-        <div class="reveal-on-scroll marquee-wrapper overflow-hidden py-3" data-project-card>
+        <!-- Continuous Moving Showcase Animation of Uploaded Tarqroom Assets -->
+        <div class="reveal-on-scroll marquee-wrapper overflow-hidden py-2" data-project-card>
           <div class="marquee-track gap-5">
             <!-- Track Set 1 -->
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/own%20wall.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/023E8A/FFFFFF?text=SOLO+LEVELING%0AOWN+WALL+SETUP';" alt="Solo Leveling Wall Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/own%20wall.jpeg" alt="Solo Leveling Wall Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Own Wall Setup
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Wall%20Mural.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/0077B6/FFFFFF?text=MOUNTAIN+PEAK%0AWALL+MURAL';" alt="Mountain Wall Mural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Wall%20Mural.jpeg" alt="Mountain Wall Mural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Wall Mural
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Polaroids%202.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/04070D/FF9913?text=CINEMA+%26+COMIC%0APOLAROIDS+PACK';" alt="Polaroids Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Polaroids%202.jpeg" alt="Polaroids Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Polaroids Pack
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/spotify%20stickers.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/023E8A/FF9913?text=SPOTIFY%0ASTICKERS';" alt="Spotify Stickers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/spotify%20stickers.jpeg" alt="Spotify Stickers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Spotify Stickers
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Polaroids%201.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/0077B6/FFFFFF?text=AESTHETIC%0APOLAROIDS';" alt="Aesthetic Polaroids" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Polaroids%201.jpeg" alt="Aesthetic Polaroids" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Aesthetic Polaroids
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Resin%20art.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/04070D/FF9913?text=HANDCRAFTED%0ARESIN+ART';" alt="Handcrafted Resin Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Resin%20art.jpeg" alt="Handcrafted Resin Bookmarks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Resin Art
               </div>
@@ -712,42 +799,42 @@
 
             <!-- Duplicated Track Set 2 for Seamless Infinite Loop -->
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/own%20wall.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/023E8A/FFFFFF?text=SOLO+LEVELING%0AOWN+WALL+SETUP';" alt="Solo Leveling Wall Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/own%20wall.jpeg" alt="Solo Leveling Wall Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Own Wall Setup
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Wall%20Mural.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/0077B6/FFFFFF?text=MOUNTAIN+PEAK%0AWALL+MURAL';" alt="Mountain Wall Mural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Wall%20Mural.jpeg" alt="Mountain Wall Mural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Wall Mural
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Polaroids%202.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/04070D/FF9913?text=CINEMA+%26+COMIC%0APOLAROIDS+PACK';" alt="Polaroids Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Polaroids%202.jpeg" alt="Polaroids Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Polaroids Pack
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/spotify%20stickers.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/023E8A/FF9913?text=SPOTIFY%0ASTICKERS';" alt="Spotify Stickers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/spotify%20stickers.jpeg" alt="Spotify Stickers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Spotify Stickers
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Polaroids%201.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/0077B6/FFFFFF?text=AESTHETIC%0APOLAROIDS';" alt="Aesthetic Polaroids" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Polaroids%201.jpeg" alt="Aesthetic Polaroids" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Aesthetic Polaroids
               </div>
             </div>
 
             <div class="w-56 sm:w-64 h-72 rounded-2xl overflow-hidden border border-[#0077B6]/40 hover:border-[#FF9913] bg-black/60 shrink-0 group relative transition-all duration-300">
-              <img src="assets/Resin%20art.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x520/04070D/FF9913?text=HANDCRAFTED%0ARESIN+ART';" alt="Handcrafted Resin Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="assets/Resin%20art.jpeg" alt="Handcrafted Resin Bookmarks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent font-mono text-[10px] uppercase tracking-wider text-white/90 group-hover:text-[#FF9913]">
                 Resin Art
               </div>
@@ -757,13 +844,16 @@
       </div>
     </section>
 
+    <!-- Animated Section Divider -->
+    <div class="max-w-4xl mx-auto h-px animated-divider opacity-50"></div>
+
     <!-- CONNECT SECTION WITH SMALL TARQROOM LOGO & INSTA LINK -->
-    <section id="connect" class="py-24 px-6">
+    <section id="connect" class="py-16 px-6">
       <div class="max-w-3xl mx-auto">
-        <div class="reveal-on-scroll glass-panel rounded-3xl p-10 sm:p-12 text-center group" data-tilt>
+        <div class="reveal-on-scroll glass-panel rounded-3xl p-9 sm:p-11 text-center group" data-tilt>
           <div class="card-gleam"></div>
-          <p class="relative z-10 font-mono text-xs tracking-[0.25em] uppercase text-[#0077B6] group-hover:text-[#FF9913] transition-colors mb-3">04 // Connect</p>
-          <h2 class="relative z-10 font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight mb-4">
+          <p class="relative z-10 font-mono text-xs tracking-[0.25em] uppercase text-[#0077B6] group-hover:text-[#FF9913] transition-colors mb-2">04 // Connect</p>
+          <h2 class="relative z-10 font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight mb-3">
             Follow My Journey
           </h2>
           <p class="relative z-10 text-white/70 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
@@ -771,7 +861,7 @@
           </p>
 
           <!-- Direct Email Pill with One-Click Copy -->
-          <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-black/60 border border-[#0077B6]/40 group-hover:border-[#FF9913]/60 mb-8 transition-colors">
+          <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-black/60 border border-[#0077B6]/40 group-hover:border-[#FF9913]/60 mb-7 transition-colors">
             <i data-lucide="mail" class="w-4 h-4 text-[#0077B6] group-hover:text-[#FF9913] transition-colors"></i>
             <a href="mailto:akshitchibber11@gmail.com" class="font-mono text-xs sm:text-sm text-white hover:text-[#FF9913] transition-colors">
               akshitchibber11@gmail.com
@@ -783,7 +873,7 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="relative z-10 flex flex-wrap items-center justify-center gap-4 mb-10">
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-4 mb-8">
             <a href="mailto:akshitchibber11@gmail.com" class="magnetic-btn px-6 py-3.5 rounded-xl bg-[#0077B6] hover:bg-[#FF9913] hover:text-black text-white font-medium text-sm flex items-center gap-2.5 shadow-[0_0_25px_rgba(0,119,182,0.4)] hover:shadow-[0_0_30px_rgba(255,153,19,0.5)]">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span>Email Me</span>
@@ -806,20 +896,11 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/70 border border-[#0077B6]/40 hover:border-[#FF9913] transition-all duration-300 group/logo"
             >
-              <div class="w-9 h-9 rounded-full overflow-hidden border border-white/30 group-hover/logo:border-[#FF9913] group-hover/logo:rotate-12 transition-all duration-300 bg-[#F7F5F0] flex items-center justify-center shrink-0">
-                <img
-                  src="assets/brand%20logo.jpeg"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                  alt="Tarqroom Small Logo"
-                  class="w-full h-full object-cover"
-                />
-                <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full">
-                  <rect width="200" height="200" fill="#F7F5F0"/>
-                  <circle cx="100" cy="100" r="88" fill="#181818"/>
-                  <circle cx="100" cy="100" r="52" fill="#F7F5F0"/>
-                  <text x="100" y="114" fill="#181818" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="44" text-anchor="middle">TR</text>
-                </svg>
-              </div>
+              <img
+                src="assets/brand%20logo.jpeg"
+                alt="Tarqroom Small Logo"
+                class="w-9 h-9 rounded-full object-cover border border-white/30 group-hover/logo:border-[#FF9913] group-hover/logo:rotate-12 transition-all duration-300"
+              />
               <div class="text-left">
                 <div class="font-display font-bold text-xs uppercase tracking-widest text-white group-hover/logo:text-[#FF9913] transition-colors flex items-center gap-1.5">
                   <span>TARQROOM</span>
@@ -838,7 +919,7 @@
   </main>
 
   <!-- Minimalist Symmetrical Footer with Small Logo -->
-  <footer class="relative z-10 border-t border-[#023E8A]/40 py-8 px-6 pr-10 text-center">
+  <footer class="relative z-10 border-t border-[#023E8A]/40 py-7 px-6 pr-10 text-center">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/55">
       <span>AKSHIT CHIBBER &bull; AKSHITCHIBBER11@GMAIL.COM</span>
       <a
@@ -847,13 +928,7 @@
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 text-white/75 hover:text-[#FF9913] transition-colors"
       >
-        <div class="w-5 h-5 rounded-full overflow-hidden bg-[#F7F5F0] flex items-center justify-center">
-          <img src="assets/brand%20logo.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt="Tarqroom" class="w-full h-full object-cover" />
-          <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full">
-            <circle cx="100" cy="100" r="95" fill="#181818"/>
-            <text x="100" y="122" fill="#F7F5F0" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="68" text-anchor="middle">TR</text>
-          </svg>
-        </div>
+        <img src="assets/brand%20logo.jpeg" alt="Tarqroom" class="w-5 h-5 rounded-full object-cover" />
         <span>@TARQROOM &bull; UPES BIDHOLI</span>
       </a>
     </div>
@@ -864,19 +939,13 @@
     lucide.createIcons();
 
     // ==========================================
-    // 0. ONE-CLICK COPY EMAIL (iFrame-safe fallback)
+    // 0. ONE-CLICK COPY EMAIL
     // ==========================================
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyEmailText = document.getElementById('copy-email-text');
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', () => {
-        const tempInput = document.createElement('input');
-        tempInput.value = 'akshitchibber11@gmail.com';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-
+        navigator.clipboard.writeText('akshitchibber11@gmail.com');
         copyEmailText.textContent = 'Copied!';
         copyEmailBtn.classList.add('bg-[#FF9913]', 'text-black');
         setTimeout(() => {
@@ -944,45 +1013,97 @@
     });
 
     // ==========================================
-    // 4. INTERACTIVE PARTICLE CONSTELLATION BG
+    // 4. INTERACTIVE CONSTELLATION + SHOOTING STREAKS + CURSOR AURA
     // ==========================================
     const bgCanvas = document.getElementById('bg-constellation');
     const bgCtx = bgCanvas.getContext('2d');
+    const cursorAura = document.getElementById('cursor-aura');
     let particles = [];
+    let streaks = [];
     let pointer = { x: -9999, y: -9999 };
     let isHoveringProject = false;
 
     document.querySelectorAll('[data-project-card]').forEach((card) => {
-      card.addEventListener('mouseenter', () => { isHoveringProject = true; });
-      card.addEventListener('mouseleave', () => { isHoveringProject = false; });
+      card.addEventListener('mouseenter', () => {
+        isHoveringProject = true;
+        cursorAura.style.background = 'radial-gradient(circle, rgba(255, 153, 19, 0.15) 0%, transparent 70%)';
+      });
+      card.addEventListener('mouseleave', () => {
+        isHoveringProject = false;
+        cursorAura.style.background = 'radial-gradient(circle, rgba(0, 119, 182, 0.12) 0%, transparent 70%)';
+      });
     });
 
     window.addEventListener('mousemove', (e) => {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
+      cursorAura.style.left = `${e.clientX}px`;
+      cursorAura.style.top = `${e.clientY}px`;
     });
 
     function resizeBgCanvas() {
       bgCanvas.width = window.innerWidth;
       bgCanvas.height = window.innerHeight;
-      const count = Math.min(55, Math.floor((bgCanvas.width * bgCanvas.height) / 24000));
+      const count = Math.min(72, Math.floor((bgCanvas.width * bgCanvas.height) / 18000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * bgCanvas.width,
         y: Math.random() * bgCanvas.height,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        r: Math.random() * 1.6 + 0.8,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 1.8 + 0.8,
       }));
     }
 
     resizeBgCanvas();
     window.addEventListener('resize', resizeBgCanvas);
 
+    function spawnStreak() {
+      streaks.push({
+        x: Math.random() * bgCanvas.width * 1.2,
+        y: -40,
+        vx: -3.8 - Math.random() * 2.5,
+        vy: 3.8 + Math.random() * 2.5,
+        len: 75 + Math.random() * 65,
+        alpha: 0.75,
+        amber: Math.random() > 0.65,
+      });
+    }
+
     function drawConstellation() {
       bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
 
       const activeRGB = isHoveringProject ? '255, 153, 19' : '0, 119, 182';
 
+      // Occasional ambient diagonal light streaks
+      if (Math.random() < 0.014 && streaks.length < 3) {
+        spawnStreak();
+      }
+
+      for (let s = streaks.length - 1; s >= 0; s--) {
+        const st = streaks[s];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.007;
+
+        if (st.alpha <= 0 || st.y > bgCanvas.height + 100 || st.x < -150) {
+          streaks.splice(s, 1);
+          continue;
+        }
+
+        const grad = bgCtx.createLinearGradient(st.x, st.y, st.x - st.vx * 14, st.y - st.vy * 14);
+        const streakColor = st.amber || isHoveringProject ? '255, 153, 19' : '0, 119, 182';
+        grad.addColorStop(0, `rgba(${streakColor}, ${st.alpha})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        bgCtx.beginPath();
+        bgCtx.moveTo(st.x, st.y);
+        bgCtx.lineTo(st.x - st.vx * 14, st.y - st.vy * 14);
+        bgCtx.strokeStyle = grad;
+        bgCtx.lineWidth = 1.4;
+        bgCtx.stroke();
+      }
+
+      // Constellation nodes & connections
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -994,21 +1115,29 @@
         const dxMouse = pointer.x - p.x;
         const dyMouse = pointer.y - p.y;
         const distMouse = Math.hypot(dxMouse, dyMouse);
-        if (distMouse < 160 && distMouse > 0) {
-          p.x -= (dxMouse / distMouse) * 0.5;
-          p.y -= (dyMouse / distMouse) * 0.5;
+        if (distMouse < 175) {
+          p.x -= (dxMouse / distMouse) * 0.55;
+          p.y -= (dyMouse / distMouse) * 0.55;
+
+          // Connect particles directly to mouse pointer
+          bgCtx.beginPath();
+          bgCtx.moveTo(p.x, p.y);
+          bgCtx.lineTo(pointer.x, pointer.y);
+          bgCtx.strokeStyle = `rgba(${activeRGB}, ${(1 - distMouse / 175) * 0.25})`;
+          bgCtx.lineWidth = 0.7;
+          bgCtx.stroke();
         }
 
         bgCtx.beginPath();
         bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        bgCtx.fillStyle = `rgba(${activeRGB}, 0.55)`;
+        bgCtx.fillStyle = `rgba(${activeRGB}, 0.6)`;
         bgCtx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.18;
+          if (dist < 140) {
+            const alpha = (1 - dist / 140) * 0.22;
             bgCtx.beginPath();
             bgCtx.moveTo(p.x, p.y);
             bgCtx.lineTo(p2.x, p2.y);
@@ -1021,6 +1150,8 @@
 
       requestAnimationFrame(drawConstellation);
     }
+
+    requestAnimationFrame(drawConstellation);
 
     // ==========================================
     // 5. RIGHT-EDGE SPINNING COLOR-SHIFTING SPINE
@@ -1175,10 +1306,7 @@
       requestAnimationFrame(renderSpine);
     }
 
-    window.onload = function () {
-      requestAnimationFrame(drawConstellation);
-      requestAnimationFrame(renderSpine);
-    };
+    requestAnimationFrame(renderSpine);
   </script>
 </body>
 </html>
