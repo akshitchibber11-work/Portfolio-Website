@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshit Chibber | Game Developer • UPES Bidholi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Inter, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pureBlack: '#000000',
+                        deepSpace: '#04070D',
+                        oceanBlue: '#0077B6',
+                        royalNavy: '#023E8A',
+                        amberPulse: '#FF9913',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism & Architectural Symmetry Styling */
+        :root {
+            --bg-black: #000000;
+            --ocean-blue: #0077B6;
+            --royal-navy: #023E8A;
+            --amber-pulse: #FF9913;
+        }
+
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            selection-background-color: #FF9913;
+        }
+
+        /* Symmetrical Background Architectural Grid */
+        .bg-symmetrical-grid {
+            background-size: 64px 64px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 119, 182, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 119, 182, 0.08) 1px, transparent 1px);
+            background-position: center top;
+        }
+
+        /* Floating Ambient Orbs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -24px, 0) scale(1.06); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+            50% { transform: translate3d(0, 22px, 0) scale(0.96); }
+        }
+
+        .ambient-orb-1 {
+            animation: floatSlow 9s ease-in-out infinite;
+        }
+
+        .ambient-orb-2 {
+            animation: floatReverse 11s ease-in-out infinite;
+        }
+
+        /* Masked Text Entrance Choreography */
+        .reveal-mask {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: bottom;
+        }
+
+        .reveal-text {
+            display: inline-block;
+            transform: translateY(115%);
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+        }
+
+        .reveal-text.is-visible {
+            transform: translateY(0%);
+            opacity: 1;
+        }
+
+        /* Staggered Scroll-Reveal Elements */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(32px) scale(0.98);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Glassmorphic Surface Layers with #FF9913 Hover Accent & Cursor Spotlight */
+        .glass-panel {
+            position: relative;
+            background: linear-gradient(145deg, rgba(2, 62, 138, 0.14) 0%, rgba(0, 0, 0, 0.68) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 12px 40px -12px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 153, 19, 0.18),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-panel:hover::before {
+            opacity: 1;
+        }
+
+        .glass-panel:hover {
+            border-color: #FF9913;
+            box-shadow: 
+                0 22px 55px -12px rgba(255, 153, 19, 0.34),
+                0 0 28px -4px rgba(255, 153, 19, 0.38),
+                inset 0 1px 0 0 rgba(255, 153, 19, 0.35);
+        }
+
+        /* Animated Border Gleam Sweep on Hover */
+        @keyframes borderGleam {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(260%) skewX(-20deg); }
+        }
+
+        .card-gleam {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 153, 19, 0.14), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .group:hover .card-gleam {
+            animation: borderGleam 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Magnetic CTA Button Smoothness */
+        .magnetic-btn {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+            will-change: transform;
+        }
+
+        .glass-panel:hover {
+            border-color: #FF9913;
+            box-shadow: 
+                0 20px 50px -12px rgba(255, 153, 19, 0.32),
+                0 0 26px -4px rgba(255, 153, 19, 0.35),
+                inset 0 1px 0 0 rgba(255, 153, 19, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(2, 62, 138, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Color Break Arcade Preview Card Styling */
+        .colorbreak-preview {
+            background-color: #04060E;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 16px 16px;
+            border: 2px solid #003594;
+            box-shadow: inset 0 0 24px rgba(0, 53, 148, 0.55);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .group:hover .colorbreak-preview {
+            border-color: #FF9913;
+            box-shadow: inset 0 0 24px rgba(255, 153, 19, 0.25);
+        }
+
+        .colorbreak-inner-box {
+            background: rgba(6, 9, 20, 0.94);
+            border: 1.5px solid #FACC15;
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.32);
+        }
+
+        .colorbreak-title {
+            color: #FACC15;
+            text-shadow: 2px 2px 0px #DC2626;
+        }
+
+        /* Stop Motion Thumbnail Frame */
+        .stopmotion-preview {
+            border: 2px solid rgba(0, 119, 182, 0.45);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .group:hover .stopmotion-preview {
+            border-color: #FF9913;
+            box-shadow: 0 0 24px rgba(255, 153, 19, 0.3);
+        }
+
+        /* Right-Edge Interactive Spine Scroll Graph */
+        #spine-rail {
+            position: fixed;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        @media (min-width: 768px) {
+            #spine-rail {
+                right: 24px;
+            }
+        }
+
+        #spine-canvas {
+            width: 58px;
+            height: 350px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 12px rgba(0, 119, 182, 0.22));
+        }
+
+        @media (min-width: 768px) {
+            #spine-rail {
+                right: 26px;
+            }
+        }
+
+        #spine-canvas {
+            width: 56px;
+            height: 340px;
+            filter: drop-shadow(0 0 12px rgba(0, 119, 182, 0.18));
+        }
+
+        /* Symmetrical Ambient Radial Glows */
+        .radial-glow-primary {
+            background: radial-gradient(circle at center, rgba(0, 119, 182, 0.22) 0%, rgba(2, 62, 138, 0.12) 40%, rgba(0, 0, 0, 0) 72%);
+        }
+
+        .radial-glow-navy {
+            background: radial-gradient(circle at center, rgba(2, 62, 138, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #023E8A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF9913;
+        }
+    </style>
+</head>
+<body class="bg-pureBlack text-white font-sans antialiased relative selection:bg-amberPulse selection:text-black">
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE CONSTELLATION BACKGROUND CANVAS + FLOATING AMBIENT ORBS   -->
+    <!-- ===================================================================== -->
+    <canvas id="bg-constellation-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div id="parallax-orb-1" class="ambient-orb-1 absolute -top-24 left-1/4 w-[380px] h-[380px] rounded-full bg-royalNavy/25 blur-[110px]"></div>
+        <div id="parallax-orb-2" class="ambient-orb-2 absolute bottom-12 right-1/4 w-[360px] h-[360px] rounded-full bg-oceanBlue/20 blur-[120px]"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- RIGHT-EDGE SPINNING SPINE SCROLL GRAPH (GREY -> COLORFUL ON SCROLL)   -->
+    <!-- ===================================================================== -->
+    <aside id="spine-rail" aria-label="Interactive Scroll Spine Visualizer">
+        <span id="spine-top-label" class="font-mono text-[9px] tracking-[0.22em] uppercase text-white/40 transition-colors duration-300">
+            0%
+        </span>
+        <div class="glass-nav rounded-full py-3 px-1 flex items-center justify-center relative">
+            <canvas id="spine-canvas"></canvas>
+            <!-- Interactive Node Hover Tooltip -->
+            <div id="spine-tooltip" class="opacity-0 pointer-events-none transition-all duration-200 absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-xl bg-black/90 border border-amberPulse text-amberPulse font-mono text-[10px] tracking-wider shadow-[0_0_16px_rgba(255,153,19,0.4)]">
+                NODE 01 // HERO
+            </div>
+        </div>
+        <span id="spine-bottom-label" class="font-mono text-[9px] tracking-[0.22em] uppercase text-white/40 transition-colors duration-300">
+            SPINE
+        </span>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- 1. SYMMETRICAL GLASSMORPHIC NAVIGATION BAR                            -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 flex justify-center">
+        <nav aria-label="Primary Navigation" class="glass-nav w-full max-w-4xl rounded-2xl px-4 sm:px-8 py-3.5">
+            <!-- Desktop Symmetrical 3-Column Navigation -->
+            <div class="hidden md:grid grid-cols-3 items-center">
+                <!-- Left Links -->
+                <div class="flex items-center justify-start space-x-7">
+                    <a href="#about" class="text-xs font-mono uppercase tracking-[0.22em] text-white/75 hover:text-amberPulse transition-colors relative group py-1">
+                        About
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1.5px] bg-amberPulse transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Center Symmetrical Brand Emblem -->
+                <div class="flex justify-center">
+                    <a href="#hero" class="flex items-center gap-2.5 group">
+                        <span class="w-2 h-2 rotate-45 bg-oceanBlue group-hover:bg-amberPulse transition-colors shadow-[0_0_10px_#0077B6]"></span>
+                        <span class="font-display font-bold text-sm lg:text-base tracking-[0.18em] uppercase text-white group-hover:text-amberPulse transition-colors">
+                            AKSHIT CHIBBER
+                        </span>
+                        <span class="w-2 h-2 rotate-45 bg-oceanBlue group-hover:bg-amberPulse transition-colors shadow-[0_0_10px_#0077B6]"></span>
+                    </a>
+                </div>
+
+                <!-- Right Links -->
+                <div class="flex items-center justify-end space-x-7">
+                    <a href="#projects" class="text-xs font-mono uppercase tracking-[0.22em] text-white/75 hover:text-amberPulse transition-colors relative group py-1">
+                        Projects
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1.5px] bg-amberPulse transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-xs font-mono uppercase tracking-[0.22em] text-white/75 hover:text-amberPulse transition-colors relative group py-1">
+                        Contact
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1.5px] bg-amberPulse transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Symmetrical Navigation Header -->
+            <div class="flex md:hidden items-center justify-between">
+                <span class="w-6"></span>
+                <a href="#hero" class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rotate-45 bg-oceanBlue"></span>
+                    <span class="font-display font-bold text-sm tracking-[0.16em] uppercase text-white">
+                        AKSHIT CHIBBER
+                    </span>
+                    <span class="w-1.5 h-1.5 rotate-45 bg-oceanBlue"></span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-1.5 rounded-lg text-white/80 hover:text-amberPulse hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Collapsible Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 mt-3 border-t border-white/10 flex-col items-center space-y-3 text-center">
+                <a href="#about" class="mobile-nav-link block w-full py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-white/80 hover:text-amberPulse">About</a>
+                <a href="#projects" class="mobile-nav-link block w-full py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-white/80 hover:text-amberPulse">Projects</a>
+                <a href="#contact" class="mobile-nav-link block w-full py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-white/80 hover:text-amberPulse">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container (Padded symmetrically with room for right spine graph) -->
+    <main class="relative z-10 max-w-5xl mx-auto px-6 sm:px-12 lg:px-16">
+
+        <!-- ===================================================================== -->
+        <!-- 2. MINIMALIST SYMMETRICAL HERO SECTION                                -->
+        <!-- ===================================================================== -->
+        <section id="hero" class="min-h-screen flex items-center justify-center pt-28 pb-16">
+            <div class="w-full max-w-3xl mx-auto">
+                <div class="glass-panel tilt-card rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
+                    <div class="card-gleam"></div>
+                    <!-- Symmetrical Luminous Edge Accents -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-oceanBlue to-transparent"></div>
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-royalNavy to-transparent"></div>
+
+                    <!-- Symmetrical Corner Brackets -->
+                    <div class="hidden sm:block absolute top-5 left-5 w-4 h-4 border-t border-l border-oceanBlue/60 rounded-tl-md"></div>
+                    <div class="hidden sm:block absolute top-5 right-5 w-4 h-4 border-t border-r border-oceanBlue/60 rounded-tr-md"></div>
+                    <div class="hidden sm:block absolute bottom-5 left-5 w-4 h-4 border-b border-l border-oceanBlue/60 rounded-bl-md"></div>
+                    <div class="hidden sm:block absolute bottom-5 right-5 w-4 h-4 border-b border-r border-oceanBlue/60 rounded-br-md"></div>
+
+                    <!-- Minimalist Role Badge -->
+                    <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-royalNavy/30 border border-oceanBlue/40 mb-7">
+                        <span class="w-2 h-2 rounded-full bg-oceanBlue animate-ping"></span>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-white/90">
+                            Beginner Game Developer &bull; UPES Bidholi
+                        </span>
+                    </div>
+
+                    <!-- Centered Name Headline with Masked Entrance Animation -->
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl tracking-tight text-white uppercase leading-[1.08] mb-5">
+                        <span class="reveal-mask">
+                            <span class="reveal-text" data-delay="100">AKSHIT CHIBBER</span>
+                        </span>
+                    </h1>
+
+                    <!-- Symmetrical Divider -->
+                    <div class="flex items-center justify-center gap-3 my-6">
+                        <div class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-oceanBlue"></div>
+                        <div class="w-2 h-2 rotate-45 border border-oceanBlue bg-royalNavy"></div>
+                        <div class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-oceanBlue"></div>
+                    </div>
+
+                    <!-- Grounded, Honest Beginner Intro -->
+                    <p class="max-w-xl mx-auto text-base sm:text-lg text-white/75 font-light leading-relaxed mb-10">
+                        <span class="reveal-mask">
+                            <span class="reveal-text" data-delay="260">
+                                Learning game development from the ground up at UPES Bidholi—building small, playable prototypes and exploring simple game mechanics one project at a time.
+                            </span>
+                        </span>
+                    </p>
+
+                    <!-- Balanced Symmetrical Dual Magnetic CTA Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto relative z-10">
+                        <a href="#projects" class="magnetic-btn group flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-oceanBlue hover:bg-amberPulse hover:text-black text-white font-medium text-sm tracking-wide border border-white/20 hover:border-amberPulse shadow-[0_0_25px_rgba(0,119,182,0.45)] hover:shadow-[0_0_28px_rgba(255,153,19,0.55)]">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+                        </a>
+                        <a href="https://github.com/akshitchibber11-work" target="_blank" rel="noopener noreferrer" class="magnetic-btn group flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-amberPulse/15 text-white font-medium text-sm tracking-wide border border-white/15 hover:border-amberPulse">
+                            <i data-lucide="github" class="w-4 h-4 text-oceanBlue group-hover:text-amberPulse transition-colors"></i>
+                            <span>GitHub Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. MINIMALIST ABOUT SECTION                                           -->
+        <!-- ===================================================================== -->
+        <section id="about" class="py-16 sm:py-24">
+            <div class="scroll-reveal text-center max-w-xl mx-auto mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.28em] text-oceanBlue block mb-3">01 // About</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase text-white">
+                    Starting From Scratch
+                </h2>
+                <div class="w-20 h-[2px] bg-gradient-to-r from-royalNavy via-oceanBlue to-royalNavy mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <div class="scroll-reveal glass-panel tilt-card rounded-3xl p-8 sm:p-11 max-w-3xl mx-auto text-center relative overflow-hidden">
+                <div class="card-gleam"></div>
+                <p class="text-base sm:text-lg text-white/80 font-light leading-relaxed mb-8 relative z-10">
+                    Hi, I&apos;m <strong class="text-white font-medium">Akshit Chibber</strong>, a student at <strong class="text-white font-medium">UPES Bidholi</strong> just getting started with game development. Instead of overcomplicating things, I focus on finishing playable mini-games, experimenting with visual storytelling, and improving with every build.
+                </p>
+
+                <!-- Symmetrical 2-Pill Summary -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto relative z-10">
+                    <div class="rounded-2xl bg-black/60 border border-white/10 hover:border-amberPulse transition-colors p-4 text-center">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-oceanBlue block mb-1">Campus</span>
+                        <span class="font-display font-semibold text-base text-white">UPES Bidholi</span>
+                    </div>
+                    <div class="rounded-2xl bg-black/60 border border-white/10 hover:border-amberPulse transition-colors p-4 text-center">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-oceanBlue block mb-1">Current Stage</span>
+                        <span class="font-display font-semibold text-base text-white">Beginner &bull; 2 Projects Live</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. SYMMETRICAL 2-PROJECT SHOWCASE (COLOR BREAK + STOP MOTION)         -->
+        <!-- ===================================================================== -->
+        <section id="projects" class="py-16 sm:py-24">
+            <div class="scroll-reveal text-center max-w-xl mx-auto mb-14">
+                <span class="font-mono text-xs uppercase tracking-[0.28em] text-oceanBlue block mb-3">02 // Projects</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase text-white">
+                    Featured Work
+                </h2>
+                <p class="text-sm sm:text-base text-white/65 mt-3">
+                    Hover over either project box to inspect and launch it.
+                </p>
+                <div class="w-20 h-[2px] bg-gradient-to-r from-royalNavy via-oceanBlue to-royalNavy mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <!-- Strictly Symmetrical 2-Column Showcase Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- PROJECT 01: COLOR BREAK -->
+                <article class="scroll-reveal glass-panel tilt-card project-hover-trigger group rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-oceanBlue/40 overflow-hidden" style="transition-delay: 80ms;">
+                    <div class="card-gleam"></div>
+                    <div class="relative z-10">
+                        <!-- Arcade Preview Recreating Color Break -->
+                        <a href="https://github.com/akshitchibber11-work/ColorBreak" target="_blank" rel="noopener noreferrer" class="block colorbreak-preview aspect-video rounded-2xl mb-6 p-3 sm:p-4 relative overflow-hidden">
+                            <!-- Top HUD Bar -->
+                            <div class="flex items-center justify-between text-[8px] sm:text-[9px] font-mono border-b border-blue-900/70 pb-1.5 mb-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-yellow-400 font-bold">COLOR BREAK</span>
+                                    <span class="px-1.5 py-0.5 bg-blue-900/80 border border-blue-500/50 text-white text-[7px]">GATE 01</span>
+                                </div>
+                                <span class="text-cyan-400 hidden sm:inline">PRIMARY COLORS</span>
+                                <span class="text-emerald-400">SCORE: 0000</span>
+                            </div>
+
+                            <!-- Center Arcade Title Card -->
+                            <div class="colorbreak-inner-box rounded-lg px-3 py-2.5 sm:py-3.5 text-center mx-auto max-w-[88%] transition-transform duration-300 group-hover:scale-[1.04]">
+                                <span class="block font-mono text-[7px] sm:text-[8px] tracking-widest text-cyan-400 uppercase mb-1">
+                                    ARCADE COLOR THEORY ESCAPE
+                                </span>
+                                <div class="colorbreak-title font-mono font-bold text-base sm:text-xl tracking-wider mb-1.5">
+                                    COLOR BREAK
+                                </div>
+                                <p class="font-mono text-[7px] sm:text-[8px] text-white/80 leading-tight mb-2.5">
+                                    Mix Primary, Secondary &amp; Complementary Light to Short-Circuit the Prison Laser Gates within 20 Seconds!
+                                </p>
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded bg-emerald-600 group-hover:bg-amberPulse group-hover:text-black border border-emerald-300/70 group-hover:border-amberPulse font-mono font-bold text-[8px] sm:text-[9px] text-white tracking-wider transition-colors shadow-[0_0_12px_rgba(16,185,129,0.5)]">
+                                    &#9654; PLAY GAME
+                                </span>
+                            </div>
+
+                            <!-- Bottom Controls Hint -->
+                            <div class="mt-2.5 pt-1 border-t border-blue-900/60 flex justify-between font-mono text-[7px] text-white/55">
+                                <span>[A] Left | [D] Right</span>
+                                <span class="text-yellow-400/90 group-hover:text-amberPulse transition-colors">GITHUB REPO &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- Header & Badge -->
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <span class="font-mono text-xs uppercase tracking-widest text-oceanBlue group-hover:text-amberPulse transition-colors">PROJECT 01</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-oceanBlue/25 group-hover:bg-amberPulse/20 border border-oceanBlue/60 group-hover:border-amberPulse text-white group-hover:text-amberPulse transition-colors">
+                                Arcade Game
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-amberPulse transition-colors mb-2.5">
+                            COLOR BREAK
+                        </h3>
+
+                        <p class="text-sm text-white/75 leading-relaxed mb-5">
+                            Arcade Color Theory Escape &mdash; Mix primary, secondary &amp; complementary light to short-circuit prison laser gates within 20 seconds.
+                        </p>
+                    </div>
+
+                    <!-- Symmetrical Footer -->
+                    <div class="relative z-10 pt-4 border-t border-white/10 group-hover:border-amberPulse/40 transition-colors flex items-center justify-between gap-3">
+                        <span class="font-mono text-xs text-white/60">Arcade &bull; Puzzle</span>
+                        <a href="https://github.com/akshitchibber11-work/ColorBreak" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-oceanBlue group-hover:bg-amberPulse text-white group-hover:text-black font-mono font-medium text-xs border border-white/20 group-hover:border-amberPulse shadow-[0_0_15px_rgba(0,119,182,0.35)] group-hover:shadow-[0_0_20px_rgba(255,153,19,0.55)]">
+                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                            <span>View on GitHub</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- PROJECT 02: STOP MOTION ANIMATION -->
+                <article class="scroll-reveal glass-panel tilt-card project-hover-trigger group rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-oceanBlue/40 overflow-hidden" style="transition-delay: 180ms;">
+                    <div class="card-gleam"></div>
+                    <div class="relative z-10">
+                        <!-- LEGO Miles Morales Spider-Man Stop Motion Thumbnail with Hover Drive Overlay -->
+                        <a href="https://drive.google.com/file/d/1ZkpLp7JsIuywUoO6Gd-diDtR-a7NdwDU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="block stopmotion-preview aspect-video rounded-2xl mb-6 relative overflow-hidden bg-black">
+                            <img 
+                                src="https://lh3.googleusercontent.com/d/1ZkpLp7JsIuywUoO6Gd-diDtR-a7NdwDU=w1280" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x450/04070D/FF9913?text=STOP+MOTION+ANIMATION';"
+                                alt="STOP MOTION ANIMATION — LEGO Miles Morales Spider-Man Still" 
+                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <!-- Subtle Bottom Gradient & Hover Google Drive Action Pill -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amberPulse text-black font-mono font-bold text-xs tracking-wider shadow-[0_0_24px_rgba(255,153,19,0.75)]">
+                                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                    <span>WATCH ON GOOGLE DRIVE</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- Header & Badge -->
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <span class="font-mono text-xs uppercase tracking-widest text-oceanBlue group-hover:text-amberPulse transition-colors">PROJECT 02</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-oceanBlue/25 group-hover:bg-amberPulse/20 border border-oceanBlue/60 group-hover:border-amberPulse text-white group-hover:text-amberPulse transition-colors">
+                                Stop Motion
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-amberPulse transition-colors mb-2.5">
+                            STOP MOTION ANIMATION
+                        </h3>
+
+                        <p class="text-sm text-white/75 leading-relaxed mb-5">
+                            Frame-by-frame LEGO stop-motion animation sequence crafted at 18 FPS. Hover over the card or click below to watch the full video on Google Drive.
+                        </p>
+                    </div>
+
+                    <!-- Symmetrical Footer with Hover Drive Link -->
+                    <div class="relative z-10 pt-4 border-t border-white/10 group-hover:border-amberPulse/40 transition-colors flex items-center justify-between gap-3">
+                        <span class="font-mono text-xs text-white/60">18 FPS &bull; Animation</span>
+                        <a href="https://drive.google.com/file/d/1ZkpLp7JsIuywUoO6Gd-diDtR-a7NdwDU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-oceanBlue group-hover:bg-amberPulse text-white group-hover:text-black font-mono font-medium text-xs border border-white/20 group-hover:border-amberPulse shadow-[0_0_15px_rgba(0,119,182,0.35)] group-hover:shadow-[0_0_20px_rgba(255,153,19,0.55)]">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Open in Drive</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. MINIMALIST SYMMETRICAL CONTACT & FOOTER                            -->
+        <!-- ===================================================================== -->
+        <section id="contact" class="pt-14 pb-20">
+            <div class="scroll-reveal glass-panel tilt-card rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="card-gleam"></div>
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-oceanBlue to-transparent"></div>
+
+                <span class="font-mono text-xs uppercase tracking-[0.28em] text-oceanBlue block mb-3">03 // Connect</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight uppercase text-white mb-4">
+                    Follow My Progress
+                </h2>
+                <p class="max-w-md mx-auto text-sm sm:text-base text-white/70 leading-relaxed mb-9">
+                    Check out my code and game builds on GitHub, or reach out if you&apos;re also learning game dev at UPES Bidholi.
+                </p>
+
+                <!-- Symmetrical 2-Button Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-8 relative z-10">
+                    <a href="https://github.com/akshitchibber11-work" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-black/70 hover:bg-amberPulse/15 border border-white/10 hover:border-amberPulse p-5 flex flex-col items-center justify-center transition-all">
+                        <i data-lucide="github" class="w-5 h-5 text-oceanBlue group-hover:text-amberPulse mb-2 transition-colors"></i>
+                        <span class="font-display font-semibold text-sm text-white group-hover:text-amberPulse transition-colors">GitHub</span>
+                        <span class="font-mono text-[11px] text-white/55 mt-1">@akshitchibber11-work</span>
+                    </a>
+
+                    <a href="https://github.com/akshitchibber11-work/ColorBreak" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-black/70 hover:bg-amberPulse/15 border border-white/10 hover:border-amberPulse p-5 flex flex-col items-center justify-center transition-all">
+                        <i data-lucide="gamepad-2" class="w-5 h-5 text-oceanBlue group-hover:text-amberPulse mb-2 transition-colors"></i>
+                        <span class="font-display font-semibold text-sm text-white group-hover:text-amberPulse transition-colors">Color Break</span>
+                        <span class="font-mono text-[11px] text-white/55 mt-1">Latest Repository</span>
+                    </a>
+                </div>
+
+                <a href="#hero" class="relative z-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/55 hover:text-amberPulse transition-colors">
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                    <span>Back to Top</span>
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Symmetrical Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-black/80 backdrop-blur-md py-8 px-4 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center space-y-2">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rotate-45 bg-oceanBlue"></span>
+                <span class="font-display font-semibold text-xs tracking-[0.22em] uppercase text-white">
+                    AKSHIT CHIBBER
+                </span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-oceanBlue"></span>
+            </div>
+            <p class="font-mono text-xs text-white/50">
+                &copy; 2026 Akshit Chibber &bull; Beginner Game Developer at UPES Bidholi
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // =====================================================================
+        // 1. MASKED ENTRANCE & INTERSECTION OBSERVER SCROLL-REVEAL CHOREOGRAPHY
+        // =====================================================================
+        function initEntranceAndScrollReveals() {
+            // Trigger Hero Masked Text Reveals
+            document.querySelectorAll('.reveal-text').forEach(el => {
+                const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, delay);
+            });
+
+            // Observe Section Elements on Scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        }
+
+        // =====================================================================
+        // 2. 3D PERSPECTIVE TILT, RADIAL SPOTLIGHT & MAGNETIC CTA BUTTONS
+        // =====================================================================
+        let isHoveringProjectCard = false;
+
+        document.querySelectorAll('.project-hover-trigger').forEach(card => {
+            card.addEventListener('mouseenter', () => { isHoveringProjectCard = true; });
+            card.addEventListener('mouseleave', () => { isHoveringProjectCard = false; });
+        });
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Update CSS variables for radial #FF9913 cursor spotlight
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                // Subtle 3D perspective tilt (max 4.5deg to keep symmetry clean)
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -4.5;
+                const rotateY = ((x - centerX) / centerX) * 4.5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+
+        // Magnetic Hover Physics on CTA Buttons
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+                const offsetY = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                btn.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate3d(0px, 0px, 0)';
+            });
+        });
+
+        // =====================================================================
+        // 3. INTERACTIVE CONSTELLATION & PARTICLE BACKGROUND CANVAS
+        // =====================================================================
+        const bgCanvas = document.getElementById('bg-constellation-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgWidth = window.innerWidth;
+        let bgHeight = window.innerHeight;
+        let particles = [];
+        let mousePos = { x: -9999, y: -9999 };
+        let amberBlend = 0;
+
+        function resizeBgCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            bgWidth = window.innerWidth;
+            bgHeight = window.innerHeight;
+            bgCanvas.width = bgWidth * dpr;
+            bgCanvas.height = bgHeight * dpr;
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(58, Math.floor((bgWidth * bgHeight) / 22000));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * bgWidth,
+                y: Math.random() * bgHeight,
+                vx: (Math.random() - 0.5) * 0.38,
+                vy: (Math.random() - 0.5) * 0.38,
+                radius: Math.random() * 1.6 + 0.8
+            }));
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mousePos.x = e.clientX;
+            mousePos.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('mouseleave', () => {
+            mousePos.x = -9999;
+            mousePos.y = -9999;
+        });
+
+        window.addEventListener('resize', resizeBgCanvas, { passive: true });
+        resizeBgCanvas();
+
+        function renderBgConstellation() {
+            bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+            // Smoothly shift accent glow toward #FF9913 when hovering project boxes
+            const targetAmber = isHoveringProjectCard ? 1 : 0;
+            amberBlend += (targetAmber - amberBlend) * 0.08;
+
+            const r = Math.round(lerp(0, 255, amberBlend));
+            const g = Math.round(lerp(119, 153, amberBlend));
+            const b = Math.round(lerp(182, 19, amberBlend));
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > bgWidth) p.vx *= -1;
+                if (p.y < 0 || p.y > bgHeight) p.vy *= -1;
+
+                // Gentle mouse repulsion/attraction aura
+                const dxMouse = mousePos.x - p.x;
+                const dyMouse = mousePos.y - p.y;
+                const distMouse = Math.hypot(dxMouse, dyMouse);
+
+                if (distMouse < 160 && distMouse > 0) {
+                    p.x -= (dxMouse / distMouse) * 0.45;
+                    p.y -= (dyMouse / distMouse) * 0.45;
+                }
+
+                // Draw Particle Dot
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${0.32 + amberBlend * 0.25})`;
+                bgCtx.fill();
+
+                // Connect Nearby Particles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 135) {
+                        const alpha = (1 - dist / 135) * (0.14 + amberBlend * 0.14);
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(p.x, p.y);
+                        bgCtx.lineTo(p2.x, p2.y);
+                        bgCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                        bgCtx.lineWidth = 0.8;
+                        bgCtx.stroke();
+                    }
+                }
+
+                // Connect Particle to Cursor
+                if (distMouse < 175) {
+                    const alpha = (1 - distMouse / 175) * 0.35;
+                    bgCtx.beginPath();
+                    bgCtx.moveTo(p.x, p.y);
+                    bgCtx.lineTo(mousePos.x, mousePos.y);
+                    bgCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                    bgCtx.lineWidth = 1;
+                    bgCtx.stroke();
+                }
+            }
+
+            requestAnimationFrame(renderBgConstellation);
+        }
+
+        // =====================================================================
+        // 4. RIGHT-EDGE SPINNING SPINE GRAPH (GREY -> COLORFUL ON SCROLL)
+        // =====================================================================
+        const spineCanvas = document.getElementById('spine-canvas');
+        const spineCtx = spineCanvas.getContext('2d');
+        const spineTopLabel = document.getElementById('spine-top-label');
+        const spineBottomLabel = document.getElementById('spine-bottom-label');
+        const spineTooltip = document.getElementById('spine-tooltip');
+
+        // High-DPI Canvas Setup
+        const dpr = window.devicePixelRatio || 1;
+        const canvasWidth = 58;
+        const canvasHeight = 350;
+        spineCanvas.width = canvasWidth * dpr;
+        spineCanvas.height = canvasHeight * dpr;
+        spineCtx.scale(dpr, dpr);
+
+        let targetScrollProgress = 0;
+        let currentScrollProgress = 0;
+        let idlePhase = 0;
+        let hoveredVertebra = -1;
+
+        const sectionMilestones = [
+            { pct: 0.0, label: '01 // TOP' },
+            { pct: 0.32, label: '02 // ABOUT' },
+            { pct: 0.68, label: '03 // PROJECTS' },
+            { pct: 1.0, label: '04 // CONTACT' }
+        ];
+
+        spineCanvas.addEventListener('mousemove', (e) => {
+            const rect = spineCanvas.getBoundingClientRect();
+            const relY = e.clientY - rect.top;
+            const totalVertebrae = 18;
+            const topPad = 18;
+            const stepY = (canvasHeight - topPad * 2) / (totalVertebrae - 1);
+            const idx = Math.round((relY - topPad) / stepY);
+
+            if (idx >= 0 && idx < totalVertebrae) {
+                hoveredVertebra = idx;
+                const norm = idx / (totalVertebrae - 1);
+                const closest = sectionMilestones.reduce((prev, curr) =>
+                    Math.abs(curr.pct - norm) < Math.abs(prev.pct - norm) ? curr : prev
+                );
+                spineTooltip.textContent = closest.label;
+                spineTooltip.style.top = `${Math.max(8, Math.min(canvasHeight - 28, relY - 12))}px`;
+                spineTooltip.style.opacity = '1';
+            }
+        });
+
+        spineCanvas.addEventListener('mouseleave', () => {
+            hoveredVertebra = -1;
+            spineTooltip.style.opacity = '0';
+        });
+
+        spineCanvas.addEventListener('click', (e) => {
+            const rect = spineCanvas.getBoundingClientRect();
+            const norm = Math.min(Math.max((e.clientY - rect.top) / canvasHeight, 0), 1);
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo({ top: norm * docHeight, behavior: 'smooth' });
+        });
+
+        function updateScrollProgress() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            targetScrollProgress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+        }
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        window.addEventListener('resize', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        // Linear Color Interpolation Helper
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        function lerpColor(rgb1, rgb2, t) {
+            const r = Math.round(lerp(rgb1[0], rgb2[0], t));
+            const g = Math.round(lerp(rgb1[1], rgb2[1], t));
+            const b = Math.round(lerp(rgb1[2], rgb2[2], t));
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function renderSpineGraph() {
+            // Smooth damping for fluid spinning response
+            currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.12;
+            idlePhase += 0.018;
+
+            const pct = Math.round(currentScrollProgress * 100);
+            spineTopLabel.textContent = pct + '%';
+
+            // Shift label tint from muted grey -> ocean blue -> vibrant #FF9913 amber
+            if (currentScrollProgress > 0.65) {
+                spineTopLabel.style.color = '#FF9913';
+                spineBottomLabel.style.color = '#FFFFFF';
+            } else if (currentScrollProgress > 0.15) {
+                spineTopLabel.style.color = '#0077B6';
+                spineBottomLabel.style.color = '#FFFFFF';
+            } else {
+                spineTopLabel.style.color = 'rgba(255, 255, 255, 0.4)';
+                spineBottomLabel.style.color = 'rgba(255, 255, 255, 0.4)';
+            }
+
+            spineCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            const centerX = canvasWidth / 2;
+            const totalVertebrae = 18;
+            const topPad = 18;
+            const usableHeight = canvasHeight - topPad * 2;
+            const stepY = usableHeight / (totalVertebrae - 1);
+
+            // Spin angle accelerates smoothly as user scrolls down the page
+            const spinAngle = currentScrollProgress * Math.PI * 5 + idlePhase;
+
+            // Color palettes: Monochrome Grey -> Royal Navy (#023E8A) -> Ocean Blue (#0077B6) -> Amber (#FF9913)
+            const greyDark = [75, 75, 82];
+            const greyLight = [135, 135, 145];
+            const royalNavy = [2, 62, 138];
+            const oceanBlue = [0, 119, 182];
+            const amberPulse = [255, 153, 19];
+
+            // Central Spinal Axis Line
+            const axisGrad = spineCtx.createLinearGradient(0, topPad, 0, canvasHeight - topPad);
+            axisGrad.addColorStop(0, 'rgba(110, 110, 120, 0.25)');
+            axisGrad.addColorStop(Math.max(0.01, currentScrollProgress * 0.7), 'rgba(0, 119, 182, 0.85)');
+            axisGrad.addColorStop(Math.max(0.02, currentScrollProgress), 'rgba(255, 153, 19, 0.95)');
+            axisGrad.addColorStop(1, 'rgba(90, 90, 100, 0.15)');
+
+            spineCtx.beginPath();
+            spineCtx.moveTo(centerX, topPad);
+            spineCtx.lineTo(centerX, canvasHeight - topPad);
+            spineCtx.strokeStyle = axisGrad;
+            spineCtx.lineWidth = 1.5;
+            spineCtx.stroke();
+
+            // Draw Spinning Double-Helix Spine Vertebrae
+            for (let i = 0; i < totalVertebrae; i++) {
+                const normY = i / (totalVertebrae - 1);
+                const y = topPad + i * stepY;
+                const isHovered = i === hoveredVertebra;
+
+                // Determine how "lit/colorful" this vertebra is based on scroll progress
+                const waveFill = Math.max(0, Math.min(1, (currentScrollProgress * 1.35) - (normY * 0.45)));
+                const colorFactor = isHovered ? 1 : Math.max(currentScrollProgress * 0.45, waveFill);
+
+                // Phase offset along spine creates the 3D twisting helix look
+                const theta = spinAngle + i * 0.48;
+                const amplitude = isHovered ? 19 : 16;
+                const x1 = centerX + Math.sin(theta) * amplitude;
+                const x2 = centerX - Math.sin(theta) * amplitude;
+                const depth1 = Math.cos(theta); // -1 (back) to +1 (front)
+                const depth2 = -depth1;
+
+                // Multi-stage interpolation: Grey -> Royal Navy -> Ocean Blue -> #FF9913 Amber
+                let rungColor;
+                let frontNodeColor;
+                let backNodeColor;
+                let glowColor = '#0077B6';
+
+                if (colorFactor < 0.35) {
+                    const t = colorFactor / 0.35;
+                    rungColor = lerpColor(greyDark, royalNavy, t);
+                    frontNodeColor = lerpColor(greyLight, oceanBlue, t);
+                    backNodeColor = lerpColor(greyDark, royalNavy, t);
+                    glowColor = '#0077B6';
+                } else if (colorFactor < 0.72) {
+                    const t = (colorFactor - 0.35) / 0.37;
+                    rungColor = lerpColor(royalNavy, oceanBlue, t);
+                    frontNodeColor = lerpColor(oceanBlue, amberPulse, t * 0.55);
+                    backNodeColor = lerpColor(royalNavy, oceanBlue, t);
+                    glowColor = t > 0.5 ? '#FF9913' : '#0077B6';
+                } else {
+                    const t = (colorFactor - 0.72) / 0.28;
+                    rungColor = lerpColor(oceanBlue, amberPulse, t);
+                    frontNodeColor = lerpColor([255, 195, 95], amberPulse, t);
+                    backNodeColor = lerpColor(oceanBlue, amberPulse, t * 0.75);
+                    glowColor = '#FF9913';
+                }
+
+                // Horizontal Spinal Rung connecting Left & Right Nodes
+                spineCtx.beginPath();
+                spineCtx.moveTo(x1, y);
+                spineCtx.lineTo(x2, y);
+                spineCtx.strokeStyle = rungColor;
+                spineCtx.lineWidth = (isHovered ? 2.4 : 1.5) + colorFactor * 0.85;
+                spineCtx.stroke();
+
+                // Center Vertebra Core Dot
+                spineCtx.beginPath();
+                spineCtx.arc(centerX, y, isHovered ? 3 : 2, 0, Math.PI * 2);
+                spineCtx.fillStyle = colorFactor > 0.65 ? '#FF9913' : (colorFactor > 0.2 ? '#FFFFFF' : '#666666');
+                spineCtx.fill();
+
+                // Draw Back Node First, Front Node Second for True 3D Depth
+                const nodes = [
+                    { x: x1, depth: depth1 },
+                    { x: x2, depth: depth2 }
+                ].sort((a, b) => a.depth - b.depth);
+
+                nodes.forEach(node => {
+                    const radius = (isHovered ? 3.6 : 2.6) + ((node.depth + 1) / 2) * 2.2;
+                    spineCtx.beginPath();
+                    spineCtx.arc(node.x, y, radius, 0, Math.PI * 2);
+
+                    if (node.depth >= 0) {
+                        spineCtx.fillStyle = frontNodeColor;
+                        if (colorFactor > 0.2) {
+                            spineCtx.shadowColor = glowColor;
+                            spineCtx.shadowBlur = (isHovered ? 14 : 9) * colorFactor;
+                        } else {
+                            spineCtx.shadowBlur = 0;
+                        }
+                    } else {
+                        spineCtx.fillStyle = backNodeColor;
+                        spineCtx.shadowBlur = 0;
+                    }
+
+                    spineCtx.fill();
+                    spineCtx.shadowBlur = 0;
+                });
+            }
+
+            requestAnimationFrame(renderSpineGraph);
+        }
+
+        // Start all animations on window load
+        window.onload = function () {
+            initEntranceAndScrollReveals();
+            renderBgConstellation();
+            renderSpineGraph();
+        };
+    </script>
+</body>
+</html>
